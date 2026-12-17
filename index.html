@@ -1,41 +1,249 @@
-
 <!DOCTYPE html>
+
 <html lang="fr">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon espace colis</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mon Espace Colis</title>
+
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f5f8;
-  text-align: center;
-  margin: 0;
-  padding: 30px 15px;
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;color:#202124;background:#fff}
+
+header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #eee}
+
+.logo{font-size:23px;font-weight:900;color:#d71920}
+
+.logo span{color:#222}
+
+nav a{margin-left:24px;text-decoration:none;color:#333;font-size:14px}
+
+.hero{background:linear-gradient(120deg,#a9000b,#e3222b);color:white;padding:75px 8%;display:flex;align-items:center;justify-content:space-between;gap:30px}
+
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 20px}
+
+.hero p{font-size:17px;line-height:1.6;max-width:480px;color:#ffe9e9}
+
+.hero-art{font-size:120px;filter:drop-shadow(0 15px 15px #7005)}
+
+.button{display:inline-block;background:white;color:#bd101b;padding:15px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px;border:0;cursor:pointer;font-size:15px}
+
+.notice{background:#fff5e8;color:#80520b;text-align:center;padding:11px;font-size:12px}
+
+section{padding:60px 8%}
+
+.section-title{text-align:center;margin-bottom:35px}
+
+.section-title h2{font-size:30px;margin-bottom:10px}
+
+.section-title p{color:#777}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+.card{padding:28px 22px;border:1px solid #eee;border-radius:15px;box-shadow:0 5px 20px #00000008}
+
+.card .emoji{font-size:38px}
+
+.card h3{margin-bottom:10px}
+
+.card p{color:#777;line-height:1.6;font-size:14px}
+
+.simulation{background:#f7f7f8;text-align:center}
+
+.simulation-box{max-width:600px;margin:auto;background:white;padding:35px 20px;border-radius:16px;box-shadow:0 5px 25px #0000000c}
+
+.simulation-box h2{margin-top:0}
+
+.simulation-box p{color:#777;line-height:1.6}
+
+#resultat{margin-top:20px;color:#b4141d;font-weight:bold}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+
+.step{padding:20px}
+
+.step strong{display:block;color:#d71920;font-size:30px;margin-bottom:12px}
+
+footer{background:#202124;color:#ddd;padding:35px 8%;text-align:center;font-size:13px;line-height:1.8}
+
+footer strong{color:white}
+
+@media(max-width:700px){
+
+ header{padding:0 5%}
+
+ nav a{margin-left:10px;font-size:12px}
+
+ .hero{padding:55px 7%;text-align:center;flex-direction:column}
+
+ .hero-art{font-size:85px}
+
+ .cards,.steps{grid-template-columns:1fr}
+
+ section{padding:45px 6%}
+
 }
-header {
-  background: #173b70;
-  color: white;
-  padding: 25px;
-  border-radius: 12px;
-}
-main {
-  background: white;
-  padding: 25px;
-  margin-top: 25px;
-  border-radius: 12px;
-}
+
 </style>
+
 </head>
+
 <body>
+
+<div class="notice">
+
+SITE INDÉPENDANT DE DÉMONSTRATION — NON AFFILIÉ À UN TRANSPORTEUR
+
+</div>
+
 <header>
-<h1>Bienvenue !</h1>
-<p>Mon espace de démonstration</p>
+
+  <div class="logo">MON ESPACE <span>COLIS</span></div>
+
+  <nav>
+
+    <a href="#accueil">Accueil</a>
+
+    <a href="#services">Services</a>
+
+    <a href="#suivi">Simulation</a>
+
+  </nav>
+
 </header>
+
 <main>
-<h2>Suivi de colis</h2>
-<p>Bienvenue sur notre exemple de site Internet.</p>
-<p>Site indépendant,Mondial Relay.</p>
+
+<section class="hero" id="accueil">
+
+  <div>
+
+    <h1>Vos colis,<br>en toute simplicité.</h1>
+
+    <p>Bienvenue sur votre espace de démonstration dédié à l'univers de la livraison et du transport de colis.</p>
+
+    <a href="#suivi" class="button">Découvrir la simulation →</a>
+
+  </div>
+
+  <div class="hero-art">📦</div>
+
+</section>
+
+<section id="services">
+
+  <div class="section-title">
+
+    <h2>Nos services</h2>
+
+    <p>Découvrez les différentes étapes de la livraison.</p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <div class="emoji">📦</div>
+
+      <h3>Expédition</h3>
+
+      <p>Découvrez comment fonctionne la préparation et l'envoi d'un colis.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="emoji">🚚</div>
+
+      <h3>Transport</h3>
+
+      <p>Explorez les différentes étapes du parcours d'un colis.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="emoji">🏠</div>
+
+      <h3>Réception</h3>
+
+      <p>Découvrez les différentes possibilités de réception des colis.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="simulation" id="suivi">
+
+  <div class="simulation-box">
+
+    <div style="font-size:48px">🔎</div>
+
+    <h2>Simulation de suivi</h2>
+
+    <p>Appuyez sur le bouton pour découvrir un exemple fictif de suivi de colis.</p>
+
+    <button class="button" style="background:#d71920;color:white"
+
+      onclick="document.getElementById('resultat').textContent='📦 Exemple fictif : colis en cours d’acheminement. Ceci ne correspond à aucun envoi réel.'">
+
+      Lancer la simulation
+
+    </button>
+
+    <div id="resultat"></div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="section-title">
+
+    <h2>Comment ça fonctionne ?</h2>
+
+    <p>Les grandes étapes du parcours d'un colis.</p>
+
+  </div>
+
+  <div class="steps">
+
+    <div class="step"><strong>01</strong>Préparation du colis</div>
+
+    <div class="step"><strong>02</strong>Transport et acheminement</div>
+
+    <div class="step"><strong>03</strong>Réception du colis</div>
+
+  </div>
+
+</section>
+
 </main>
+
+<footer>
+
+  <strong>MON ESPACE COLIS</strong><br>
+
+  Site indépendant à but démonstratif.<br>
+
+  Aucun suivi réel, paiement ou collecte de données.<br>
+
+  Non affilié à Mondial Relay ou à un autre transporteur.
+
+  <br><br>© 2026 — Tous droits réservés.
+
+</footer>
+
 </body>
+
 </html>
